@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Écrin Immobilier, concept d'agence immobilière à Lyon. Découvrez une sélection de biens et imaginez votre prochain projet."
+    />
+    <title>Écrin Immobilier — L'immobilier autrement à Lyon</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="#" aria-label="Écrin Immobilier, accueil"
+        ><span class="mark">é.</span
+        ><span>ÉCRIN<span class="brand-small">IMMOBILIER · LYON</span></span></a
+      ><button
+        type="button"
+        class="menu"
+        id="menu"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+      <nav id="nav" aria-label="Navigation principale">
+        <a href="#biens" data-mode="acheter">Acheter</a
+        ><a href="#biens" data-mode="louer">Louer</a
+        ><a href="#services">Vendre</a><a href="#agence">L'agence</a
+        ><a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button
+          class="fav-nav"
+          id="favNav"
+          aria-label="Afficher les favoris"
+          aria-pressed="false"
+        >
+          ♡ <span id="favCount">0</span></button
+        ><button class="btn small" data-contact="Estimation">
+          Estimer mon bien
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow"><span></span> L'IMMOBILIER LYONNAIS, AUTREMENT</p>
+          <h1>Un lieu de vie.<br />Une nouvelle<br /><em>histoire.</em></h1>
+          <p class="hero-desc">
+            Découvrez des biens qui ont du caractère et donnez vie à votre
+            projet immobilier, à Lyon et dans ses environs.
+          </p>
+          <a class="btn hero-btn" href="#biens">Explorer nos biens</a>
+        </div>
+        <div class="hero-image">
+          <img
+            src="images/hero.jpg"
+            alt="Salon baigné de lumière avec canapé, bois et plantes"
+          />
+          <div class="image-note">L'art de se sentir chez soi.</div>
+        </div>
+      </section>
+      <section class="search-wrap" aria-label="Recherche immobilière">
+        <form class="search" id="searchForm">
+          <div class="tabs">
+            <button class="tab active" type="button" data-tab="acheter">
+              Acheter</button
+            ><button class="tab" type="button" data-tab="louer">Louer</button>
+          </div>
+          <div class="search-fields">
+            <label
+              >Localisation<select id="location">
+                <option value="">Tous les quartiers</option>
+                <option>Lyon 2e</option>
+                <option>Lyon 4e</option>
+                <option>Lyon 5e</option>
+                <option>Lyon 6e</option>
+                <option>Lyon 7e</option>
+                <option>Écully</option>
+              </select></label
+            ><label
+              >Type de bien<select id="type">
+                <option value="">Tous les biens</option>
+                <option>Appartement</option>
+                <option>Maison</option>
+              </select></label
+            ><label>Budget maximum<select id="budget"></select></label
+            ><button class="btn search-btn" type="submit">Rechercher</button>
+          </div>
+          <details class="advanced-search">
+            <summary>Plus de critères</summary>
+            <div class="advanced-fields">
+              <label>Surface minimale<select id="minArea"><option value="0">Indifférente</option><option value="50">50 m²</option><option value="75">75 m²</option><option value="100">100 m²</option><option value="150">150 m²</option><option value="200">200 m²</option></select></label>
+              <label>Chambres minimum<select id="minBeds"><option value="0">Indifférent</option><option value="1">1 chambre</option><option value="2">2 chambres</option><option value="3">3 chambres</option><option value="4">4 chambres et plus</option></select></label>
+            </div>
+          </details>
+        </form>
+      </section>
+      <section class="section listings" id="biens">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow dark">LA SÉLECTION ÉCRIN</p>
+            <h2>Des biens qui se <em>distinguent.</em></h2>
+            <p>
+              Appartements de charme, maisons de famille et adresses
+              singulières.
+            </p>
+          </div>
+          <button class="outline" id="reset">Tous les biens</button>
+        </div>
+        <div class="result-bar">
+          <span id="resultCount" aria-live="polite"></span
+          ><label class="sort"
+            >Trier par
+            <select id="sort">
+              <option value="default">Sélection</option>
+              <option value="asc">Prix croissant</option>
+              <option value="desc">Prix décroissant</option>
+              <option value="area">Surface décroissante</option>
+            </select></label
+          >
+        </div>
+        <div id="grid" class="property-grid"></div>
+        <div id="empty" class="empty" hidden>
+          <h3>Aucun bien correspondant</h3>
+          <p>Essayez d'élargir votre recherche.</p>
+          <button class="outline" id="emptyReset">
+            Réinitialiser les filtres
+          </button>
+        </div>
+      </section>
+      <section class="services section" id="services">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow dark">À CHAQUE PROJET SON ACCOMPAGNEMENT</p>
+            <h2>Et si on avançait <em>ensemble ?</em></h2>
+          </div>
+        </div>
+        <div class="service-grid">
+          <article>
+            <span class="service-icon">⌂</span>
+            <h3>Trouver votre bien</h3>
+            <p>
+              Des adresses sélectionnées avec soin, adaptées à votre mode de vie
+              et à vos envies.
+            </p>
+            <a href="#biens" data-mode="acheter">Découvrir les ventes</a>
+          </article>
+          <article>
+            <span class="service-icon">◇</span>
+            <h3>Vendre au juste prix</h3>
+            <p>
+              Une estimation personnalisée et une présentation soignée pour
+              valoriser votre propriété.
+            </p>
+            <button class="text-btn" data-contact="Estimation">
+              Demander une estimation
+            </button>
+          </article>
+          <article>
+            <span class="service-icon">⌘</span>
+            <h3>Louer en confiance</h3>
+            <p>
+              Explorez des logements disponibles et préparez votre prochain
+              déménagement.
+            </p>
+            <a href="#biens" data-mode="louer">Découvrir les locations</a>
+          </article>
+        </div>
+      </section>
+      <section class="about" id="agence">
+        <div class="about-photo">
+          <img
+            loading="lazy"
+            src="images/agency.jpg"
+            alt="Remise de clés lors d'un projet immobilier"
+          />
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">NOTRE PHILOSOPHIE</p>
+          <h2>Une autre idée<br />de <em>l'immobilier.</em></h2>
+          <p>
+            Écrin est un concept d'agence de proximité inspiré par Lyon, ses
+            quartiers et son architecture. Notre approche place l'écoute, la
+            transparence et la qualité de présentation au cœur de chaque projet.
+          </p>
+          <p>
+            De la première recherche à la remise des clés, nous imaginons une
+            expérience simple, claire et humaine.
+          </p>
+          <a class="btn light" href="#contact">Parlons de votre projet</a>
+        </div>
+      </section>
+      <section class="contact section" id="contact">
+        <div>
+          <p class="eyebrow dark">VOTRE PROCHAIN CHAPITRE</p>
+          <h2>Tout commence par<br /><em>une conversation.</em></h2>
+          <p>
+            Une question, un projet d'achat ou de vente ? Présentez-nous votre
+            idée.
+          </p>
+          <p class="demo-info">
+            Site de démonstration : aucune demande n'est transmise à une agence
+            réelle.
+          </p>
+        </div>
+        <form id="contactForm" class="contact-form">
+          <div class="form-pair">
+            <label
+              >Prénom et nom<input
+                name="name"
+                autocomplete="name"
+                required
+                placeholder="Votre nom" /></label
+            ><label
+              >Adresse e-mail<input
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                placeholder="vous@exemple.fr"
+            /></label>
+          </div>
+          <label
+            >Votre projet<select id="project" name="project">
+              <option>Achat</option>
+              <option>Location</option>
+              <option>Estimation</option>
+              <option>Demande de visite</option>
+              <option>Autre</option>
+            </select></label>
+          <div class="visit-fields" id="visitFields" hidden>
+            <p class="visit-hint">Choisissez une préférence de visite. Le créneau n'est pas une réservation confirmée.</p>
+            <div class="form-pair">
+              <label>Date souhaitée<input type="date" id="visitDate" name="visitDate" disabled></label>
+              <label>Horaire souhaité<select id="visitTime" name="visitTime" disabled><option value="">Choisir un horaire</option><option>09:00 – 11:00</option><option>11:00 – 13:00</option><option>14:00 – 16:00</option><option>16:00 – 18:00</option></select></label>
+            </div>
+          </div>
+          <label
+            >Message<textarea
+              name="message"
+              rows="4"
+              placeholder="Parlez-nous de votre projet…"
+              required
+            ></textarea></label
+          ><button class="btn" type="submit">Envoyer ma demande</button>
+          <p class="form-status" role="status" id="formStatus"></p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-top">
+        <a class="brand footer-brand" href="#"
+          ><span class="mark">é.</span
+          ><span
+            >ÉCRIN<span class="brand-small">IMMOBILIER · LYON</span></span
+          ></a
+        >
+        <p>Des lieux qui racontent une histoire.</p>
+        <nav aria-label="Navigation de pied de page">
+          <a href="#biens">Nos biens</a><a href="#agence">L'agence</a
+          ><a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Écrin Immobilier — Concept fictif pour portfolio.</span
+        ><span>Photographies d'illustration · Unsplash</span>
+      </div>
+    </footer>
+    <dialog id="detail" aria-label="Détails du bien immobilier">
+      <div class="detail-close-bar"><button id="closeDetail" class="close" aria-label="Fermer"><span aria-hidden="true"></span></button></div>
+      <div id="detailContent"></div>
+    </dialog>
+  </body>
+</html>
