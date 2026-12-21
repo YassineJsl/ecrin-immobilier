@@ -1,0 +1,15 @@
+ÉCRIN IMMOBILIER — restauration du projet
+
+Décompressez l'archive dans un nouveau dossier, puis ouvrez le dossier dans Visual Studio Code.
+Ouvrez index.html pour prévisualiser le site. Les photos sont incluses et les plans sont intégrés à script.js.
+Ouvrez un bien puis cliquez sur « Voir le plan ».
+Aucun fichier plans-pro.js ni installation supplémentaire n'est nécessaire.
+Pour Netlify, publiez le dossier décompressé qui contient index.html.
+
+Ce site est un projet fictif pour portfolio. Les photos de galerie sont des illustrations issues d'Unsplash (sources-photos.json).
+Les plans sont des schémas originaux et illustratifs, non à l'échelle, qui ne correspondent pas aux plans réels des biens photographiés.
+Le formulaire est en mode démonstration et n'envoie pas de message.
+
+Mise à jour : filtres par surface et chambres, indicateurs énergie et émissions fictifs,
+prix au m² pour les ventes, préférence de date et d'horaire de visite en mode démonstration.
+Les plans sont compacts et les photos ont un fond flouté reprenant leur couleur.
