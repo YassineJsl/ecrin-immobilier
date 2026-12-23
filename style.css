@@ -953,3 +953,19 @@ dialog::backdrop {
     width: auto;
     padding: 10px 20px;
 }
+/* Correction de la bande verte sur tablette */
+@media (min-width: 761px) and (max-width: 999px) {
+    .hero-image .image-note {
+        bottom: 72px;
+    }
+}
+/* Décalage de navigation sous le menu fixe */
+html {
+    scroll-padding-top: 100px;
+}
+
+@media (max-width: 760px) {
+    html {
+        scroll-padding-top: 82px;
+    }
+}
