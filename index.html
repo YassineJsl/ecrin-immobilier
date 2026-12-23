@@ -71,10 +71,14 @@
         </div>
         <div class="hero-image">
           <img
-  src="images/hero.jpg"
-  alt="Salon baigné de lumière avec canapé, bois et plantes"
-  fetchpriority="high"
-  loading="eager"
+    src="images/hero.jpg"
+    srcset="images/hero-800.webp 800w,
+            images/hero-1200.webp 1200w,
+            images/hero-1800.webp 1800w"
+    sizes="(max-width: 1000px) 100vw, 56vw"
+    alt="Salon baigné de lumière avec canapé, bois et plantes"
+    fetchpriority="high"
+    loading="eager"
 />
           <div class="image-note">L'art de se sentir chez soi.</div>
         </div>
