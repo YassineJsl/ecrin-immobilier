@@ -613,7 +613,7 @@ function toggleFav(id) {
                 <h2>${p.title}</h2>
                 <p class="price">${price(p)}</p>
                 ${p.mode==="acheter"?`<p class="unit-price">${fmt(Math.round(p.price/p.area))} / m²</p>`:""}
-                <div class="features"><span>${p.area} m²</span><span>${p.rooms} pièces</span><span>${p.beds} chambres</span></div>
+                <div class="features"><span>${p.area} m²</span><span>${p.rooms} pièce${p.rooms > 1 ? "s" : ""}</span><span>${p.beds} chambre${p.beds > 1 ? "s" : ""}</span></div>
                 <p>${p.description}</p>
                 <details class="energy-details">
                   <summary>Performance énergétique <span class="energy-grade" style="--energy-color:${energyColors[energyById[id][0]]}">${energyById[id][0]}</span></summary>

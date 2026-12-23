@@ -936,3 +936,20 @@ dialog::backdrop {
   .advanced-fields { gap:8px; }
 }
 @media(max-width:390px) { .advanced-fields { grid-template-columns:1fr; } }
+@media (min-width: 1000px) {
+    .hero-image .image-note {
+        bottom: 72px;
+    }
+}
+.hero-image .image-note {
+    background: #193d35;
+    opacity: 1;
+}
+.hero-image .image-note {
+    background: #193d35;
+    opacity: 1;
+    left: auto;
+    right: 24px;
+    width: auto;
+    padding: 10px 20px;
+}
