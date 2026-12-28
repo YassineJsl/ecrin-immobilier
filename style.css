@@ -969,3 +969,29 @@ html {
         scroll-padding-top: 82px;
     }
 }
+@media (max-width: 760px) {
+    .plan-drawing svg {
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        max-height: none;
+    }
+}
+@media (max-width: 760px) {
+    #grid + button.outline {
+        width: 100%;
+        background: var(--ink);
+        color: #fff;
+        min-height: 48px;
+        margin: 18px 0 0 !important;
+    }
+
+    #biens {
+        padding-bottom: 24px;
+    }
+
+    #services {
+        padding-top: 30px;
+    }
+}

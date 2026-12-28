@@ -153,6 +153,24 @@ function applyMode(m) {
   onlyFav = false;
   render();
 }
+const mobileList = matchMedia("(max-width: 760px)");
+let expandedList = false;
+
+const showMore = document.createElement("button");
+showMore.type = "button";
+showMore.className = "outline";
+showMore.style.margin = "24px auto 0";
+showMore.setAttribute("aria-controls", "grid");
+
+$("#grid").after(showMore);
+
+showMore.onclick = () => {
+    expandedList = true;
+    render();
+    $("#grid .property:nth-child(4) button")?.focus();
+};
+
+mobileList.addEventListener("change", () => render());
 function render() {
   let list = properties.filter((p) =>
     onlyFav
@@ -182,7 +200,14 @@ function render() {
   $("#favCount").textContent = saved.length;
   $("#favNav").setAttribute("aria-pressed", String(onlyFav));
   $("#empty").hidden = !!list.length;
-  $("#grid").innerHTML = list
+  const limited = mobileList.matches &&
+    !expandedList && showAll && !onlyFav &&
+    sort === "default" && list.length > 3;
+
+showMore.style.display = limited ? "block" : "none";
+showMore.textContent = `Voir les ${list.length - 3} autres biens`;
+
+$("#grid").innerHTML = (limited ? list.slice(0, 3) : list)
     .map(
       (p) =>
         `<article class="property"><div class="property-image"><button class="property-photo-link" data-detail="${p.id}" aria-label="Voir ${p.title}"><img src="images/${p.image}" alt="${p.title}" loading="lazy"></button><span class="tag">${p.tag}</span><button class="heart ${saved.includes(p.id) ? "saved" : ""}" data-fav="${p.id}" aria-label="${saved.includes(p.id) ? "Retirer des" : "Ajouter aux"} favoris : ${p.title}" aria-pressed="${saved.includes(p.id)}">${saved.includes(p.id) ? "♥" : "♡"}</button></div><div class="property-body"><p class="where">${p.location.toUpperCase()} · ${p.type.toUpperCase()}</p><p class="price">${price(p)}</p><h3>${p.title}</h3><div class="features"><span>${p.area} m²</span><span>·</span><span>${p.rooms} pièces</span><span>·</span><span>${p.beds} ch.</span></div><button class="detail-btn" data-detail="${p.id}">Découvrir le bien</button></div></article>`,
@@ -721,7 +746,10 @@ $("#searchForm").onsubmit = (e) => {
   $("#biens").scrollIntoView({ behavior: "smooth" });
 };
 $("#sort").onchange = render;
-$("#reset").onclick = clearFilter;
+$("#reset").onclick = () => {
+    expandedList = true;
+    clearFilter();
+};
 $("#emptyReset").onclick = clearFilter;
 $("#favNav").onclick = () => {
   onlyFav = !onlyFav;
