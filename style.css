@@ -944,10 +944,6 @@ dialog::backdrop {
 .hero-image .image-note {
     background: #193d35;
     opacity: 1;
-}
-.hero-image .image-note {
-    background: #193d35;
-    opacity: 1;
     left: auto;
     right: 24px;
     width: auto;
@@ -994,16 +990,6 @@ html {
     #services {
         padding-top: 30px;
     }
-}
-
-/* Navigation tactile de la galerie */
-.gallery-stage {
-    touch-action: pan-y pinch-zoom;
-}
-
-.gallery-stage img {
-    user-select: none;
-    -webkit-user-drag: none;
 }
 
 /* Contrôles interactifs des plans */
@@ -1068,31 +1054,6 @@ html {
     }
 }
 
-/* Optimisation tablette */
-@media (min-width: 761px) and (max-width: 1000px) {
-    .property-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
-    }
-
-    .search-fields {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-    }
-
-    .contact {
-        gap: 30px;
-    }
-
-    .service-grid article {
-        padding: 22px;
-    }
-
-    .plans-pro-container {
-        grid-template-columns: 1fr;
-    }
-}
-
 /* =========================================
    OPTIMISATION FINALE — ÉCRIN IMMOBILIER
    ========================================= */
@@ -1108,7 +1069,7 @@ html {
 }
 
 section[id] {
-    scroll-margin-top: 100px;
+    scroll-margin-top: 12px;
 }
 
 /* Navigation accessible */
@@ -1338,4 +1299,17 @@ body:has(#detail[open]) {
         opacity: 1 !important;
         transform: none !important;
     }
+}
+.plan-toolbar button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.plan-toolbar button:disabled:hover {
+    background: #fff;
+    color: var(--ink);
+}
+
+.plan-drawing.dragging {
+    cursor: grabbing !important;
 }

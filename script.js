@@ -742,15 +742,36 @@ content.querySelectorAll(".plan-drawing").forEach(drawing => {
 
     drawing.before(toolbar);
 
-    function updateZoom() {
-        svg.style.width = `${zoom * 100}%`;
-        svg.style.minWidth = `${zoom * 100}%`;
-        svg.style.maxWidth = "none";
-        svg.style.maxHeight = "none";
+drawing.tabIndex = 0;
+drawing.setAttribute("role", "region");
+drawing.setAttribute("aria-label", "Plan immobilier interactif");
 
-        toolbar.querySelector(".zoom-value").textContent =
-            `${Math.round(zoom * 100)} %`;
-    }
+toolbar.setAttribute("role", "group");
+toolbar.setAttribute("aria-label", "Contrôles du zoom");
+
+toolbar.querySelector(".zoom-value")
+    .setAttribute("aria-live", "polite");
+
+   function updateZoom() {
+    svg.style.width = `${zoom * 100}%`;
+    svg.style.minWidth = `${zoom * 100}%`;
+    svg.style.maxWidth = "none";
+    svg.style.maxHeight = "none";
+
+    drawing.style.cursor = zoom > 1 ? "grab" : "default";
+
+    toolbar.querySelector(".zoom-value").textContent =
+        `${Math.round(zoom * 100)} %`;
+
+    toolbar.querySelector('[data-zoom="out"]').disabled =
+        zoom <= 1;
+
+    toolbar.querySelector('[data-zoom="in"]').disabled =
+        zoom >= 3;
+
+    toolbar.querySelector('[data-zoom="reset"]').disabled =
+        zoom === 1;
+}
 
     toolbar.addEventListener("click", e => {
         const action = e.target.dataset.zoom;
@@ -1037,18 +1058,32 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
 
     // Restaurer le focus après fermeture
     let previousFocus = null;
+let openingVisit = false;
 
+detailDialog.addEventListener("click", event => {
+    if (event.target.closest("#visit")) {
+        openingVisit = true;
+    }
+}, true);
     propertyGrid.addEventListener("click", event => {
         const trigger = event.target.closest("[data-detail]");
 
         if (trigger) previousFocus = trigger;
     }, true);
 
-    detailDialog.addEventListener("close", () => {
-        if (previousFocus && previousFocus.isConnected) {
-            previousFocus.focus({ preventScroll: true });
-        }
-    });
+   
+detailDialog.addEventListener("close", () => {
+    if (
+        !openingVisit &&
+        previousFocus &&
+        previousFocus.isConnected
+    ) {
+        previousFocus.focus({ preventScroll: true });
+    }
+
+    openingVisit = false;
+});
+
 
     // Respect de la navigation au clavier
     detailDialog.addEventListener("keydown", event => {
