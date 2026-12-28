@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://yassinejsl.github.io/ecrin-immobilier/sitemap.xml

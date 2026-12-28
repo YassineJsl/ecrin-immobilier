@@ -703,6 +703,103 @@ function toggleFav(id) {
             dialog.close();
             contact("Demande de visite", "Je souhaite en savoir plus sur le bien : " + p.title + " (" + p.location + ").");
         };
+
+const galleryStage = content.querySelector(".gallery-stage");
+
+let swipeStartX = 0;
+let swipeStartY = 0;
+
+galleryStage.addEventListener("touchstart", (e) => {
+    swipeStartX = e.changedTouches[0].clientX;
+    swipeStartY = e.changedTouches[0].clientY;
+}, { passive: true });
+
+galleryStage.addEventListener("touchend", (e) => {
+    const deltaX = e.changedTouches[0].clientX - swipeStartX;
+    const deltaY = e.changedTouches[0].clientY - swipeStartY;
+
+    if (Math.abs(deltaX) > 50 &&
+        Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+        showPhoto(current + (deltaX < 0 ? 1 : -1));
+    }
+}, { passive: true });
+
+
+content.querySelectorAll(".plan-drawing").forEach(drawing => {
+    const svg = drawing.querySelector("svg");
+    if (!svg) return;
+
+    let zoom = 1;
+
+    const toolbar = document.createElement("div");
+    toolbar.className = "plan-toolbar";
+    toolbar.innerHTML = `
+        <button type="button" data-zoom="out" aria-label="Dézoomer">−</button>
+        <span class="zoom-value">100 %</span>
+        <button type="button" data-zoom="in" aria-label="Zoomer">+</button>
+        <button type="button" data-zoom="reset">Réinitialiser</button>
+    `;
+
+    drawing.before(toolbar);
+
+    function updateZoom() {
+        svg.style.width = `${zoom * 100}%`;
+        svg.style.minWidth = `${zoom * 100}%`;
+        svg.style.maxWidth = "none";
+        svg.style.maxHeight = "none";
+
+        toolbar.querySelector(".zoom-value").textContent =
+            `${Math.round(zoom * 100)} %`;
+    }
+
+    toolbar.addEventListener("click", e => {
+        const action = e.target.dataset.zoom;
+
+        if (action === "in") zoom = Math.min(3, zoom + 0.25);
+        if (action === "out") zoom = Math.max(1, zoom - 0.25);
+        if (action === "reset") {
+            zoom = 1;
+            drawing.scrollLeft = 0;
+            drawing.scrollTop = 0;
+        }
+
+        updateZoom();
+    });
+
+    let dragging = false;
+    let startX, startY, scrollX, scrollY;
+
+    drawing.addEventListener("pointerdown", e => {
+        if (e.pointerType !== "mouse" || e.button !== 0 || zoom === 1) return;
+
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        scrollX = drawing.scrollLeft;
+        scrollY = drawing.scrollTop;
+        drawing.setPointerCapture(e.pointerId);
+        drawing.classList.add("dragging");
+    });
+
+    drawing.addEventListener("pointermove", e => {
+        if (!dragging) return;
+
+        drawing.scrollLeft = scrollX - (e.clientX - startX);
+        drawing.scrollTop = scrollY - (e.clientY - startY);
+    });
+
+    function stopDragging() {
+        dragging = false;
+        drawing.classList.remove("dragging");
+    }
+
+    drawing.addEventListener("pointerup", stopDragging);
+    drawing.addEventListener("pointercancel", stopDragging);
+    drawing.addEventListener("lostpointercapture", stopDragging);
+
+    updateZoom();
+});
+
         showPhoto(0);
         dialog.showModal();
         dialog.scrollTop = 0;
@@ -826,3 +923,141 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   observeReveals();
   new MutationObserver(observeReveals).observe($("#grid"), { childList: true });
 }
+
+// =========================================
+// OPTIMISATION FINALE — ÉCRIN IMMOBILIER
+// =========================================
+
+(() => {
+    const menuButton = document.querySelector("#menu");
+    const navigation = document.querySelector("#nav");
+    const detailDialog = document.querySelector("#detail");
+    const propertyGrid = document.querySelector("#grid");
+
+    // Accessibilité du menu
+    menuButton.setAttribute("aria-controls", "nav");
+
+    function closeMenu() {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Ouvrir le menu");
+    }
+
+    menuButton.addEventListener("click", () => {
+        const open = navigation.classList.contains("open");
+
+        menuButton.setAttribute(
+            "aria-label",
+            open ? "Fermer le menu" : "Ouvrir le menu"
+        );
+    });
+
+    document.addEventListener("click", event => {
+        if (
+            !navigation.contains(event.target) &&
+            !menuButton.contains(event.target)
+        ) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (
+            event.key === "Escape" &&
+            navigation.classList.contains("open")
+        ) {
+            closeMenu();
+            menuButton.focus();
+        }
+    });
+
+    window.matchMedia("(min-width: 761px)")
+        .addEventListener("change", event => {
+            if (event.matches) closeMenu();
+        });
+
+    // Optimisation des images
+    function optimizeImages(root = document) {
+        root.querySelectorAll("img").forEach(img => {
+
+            if (img.closest(".hero-image")) return;
+
+            img.decoding = "async";
+
+            if (
+                !img.matches("#galleryCurrent") &&
+                !img.hasAttribute("loading")
+            ) {
+                img.loading = "lazy";
+            }
+        });
+    }
+
+    optimizeImages();
+
+    // Optimisation des annonces générées
+    const gridObserver = new MutationObserver(() => {
+        optimizeImages(propertyGrid);
+    });
+
+    gridObserver.observe(propertyGrid, {
+        childList: true,
+        subtree: true
+    });
+
+    // Optimisation des galeries
+    const detailObserver = new MutationObserver(() => {
+        optimizeImages(detailDialog);
+    });
+
+    detailObserver.observe(
+        document.querySelector("#detailContent"),
+        {
+            childList: true,
+            subtree: true
+        }
+    );
+
+    // Accessibilité des filtres
+    function updateTabs() {
+        document.querySelectorAll("[data-tab]").forEach(tab => {
+            tab.setAttribute(
+                "aria-pressed",
+                String(tab.classList.contains("active"))
+            );
+        });
+    }
+
+    document.querySelectorAll("[data-tab], [data-mode]")
+        .forEach(element => {
+            element.addEventListener("click", updateTabs);
+        });
+
+    updateTabs();
+
+    // Restaurer le focus après fermeture
+    let previousFocus = null;
+
+    propertyGrid.addEventListener("click", event => {
+        const trigger = event.target.closest("[data-detail]");
+
+        if (trigger) previousFocus = trigger;
+    }, true);
+
+    detailDialog.addEventListener("close", () => {
+        if (previousFocus && previousFocus.isConnected) {
+            previousFocus.focus({ preventScroll: true });
+        }
+    });
+
+    // Respect de la navigation au clavier
+    detailDialog.addEventListener("keydown", event => {
+        if (
+            event.target.closest(".plan-toolbar, .plan-drawing") &&
+            ["ArrowLeft", "ArrowRight"].includes(event.key)
+        ) {
+            event.stopImmediatePropagation();
+        }
+    }, true);
+
+})();
